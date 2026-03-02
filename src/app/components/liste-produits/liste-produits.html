@@ -1,0 +1,46 @@
+<div class="min-h-screen bg-gray-100 py-8">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold text-gray-800">Liste des Produits</h1>
+      <a routerLink="/ajouter"
+         class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300">
+        + Ajouter un produit
+      </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div *ngFor="let produit of produits"
+           class="border-b last:border-b-0 border-gray-200 hover:bg-gray-50 transition duration-200">
+        <div class="p-4 flex items-center justify-between">
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold text-gray-800">{{ produit.nom }}</h3>
+            <p class="text-gray-600">{{ produit.prix | number }} FCFA</p>
+            <span *ngIf="produit.disponible"
+                  class="inline-block mt-2 px-2 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded-full">
+              Disponible
+            </span>
+            <span *ngIf="!produit.disponible"
+                  class="inline-block mt-2 px-2 py-1 text-xs font-semibold text-red-700 bg-red-100 rounded-full">
+              Rupture
+            </span>
+          </div>
+
+          <div class="flex space-x-2">
+            <a [routerLink]="['/detail', produit.id]"
+               class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition duration-300">
+              Voir le détail
+            </a>
+            <button (click)="onSupprimer(produit.id)"
+                    class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition duration-300">
+              Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="produits.length === 0" class="p-8 text-center text-gray-500">
+        Aucun produit disponible
+      </div>
+    </div>
+  </div>
+</div>
